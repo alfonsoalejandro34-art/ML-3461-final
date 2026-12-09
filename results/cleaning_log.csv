@@ -1,0 +1,12 @@
+step,check,rows_affected,action
+Types,Revenue / Weekend stored as TRUE/FALSE text,12330,Converted to 0/1 integers
+Missing values,Any null in any column,0,None found; nothing imputed
+Label consistency,Month 'June' vs 3-letter abbreviations,288,Renamed to 'Jun'
+Valid ranges,"Negative counts/durations; rates or SpecialDay outside [0, 1]",0,None found
+Empty sessions,0 administrative + 0 informational + 0 product pages,6,Rows dropped (no browsing to learn from)
+Count vs. duration,Time recorded on a page type with 0 pages viewed,0,None found
+Count vs. duration,Pages viewed but 0 seconds recorded,1069,Kept: Google Analytics records no time for the last page of a session
+Logical consistency,BounceRates > ExitRates,175,BounceRates capped at ExitRates
+Duplicates,Exact duplicate rows (all 18 columns),125,Dropped; keeps identical sessions out of both train and test
+Outliers (in pipeline),Page counts/durations above the 99.5th percentile (max session: 17.8 h on product pages),258,Capped (winsorized) at the training 99.5th percentile; rows kept
+Rare categories (in pipeline),"Category levels under 1% of rows (OperatingSystems 4, Browser 6, TrafficType 9, VisitorType 1 levels)",577,Grouped into one 'infrequent' level before one-hot encoding

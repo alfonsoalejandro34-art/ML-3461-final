@@ -1,0 +1,248 @@
+{
+  "cleaning": {
+    "raw_rows": 12330,
+    "clean_rows": 12199,
+    "steps": [
+      {
+        "step": "Types",
+        "check": "Revenue / Weekend stored as TRUE/FALSE text",
+        "rows_affected": 12330,
+        "action": "Converted to 0/1 integers"
+      },
+      {
+        "step": "Missing values",
+        "check": "Any null in any column",
+        "rows_affected": 0,
+        "action": "None found; nothing imputed"
+      },
+      {
+        "step": "Label consistency",
+        "check": "Month 'June' vs 3-letter abbreviations",
+        "rows_affected": 288,
+        "action": "Renamed to 'Jun'"
+      },
+      {
+        "step": "Valid ranges",
+        "check": "Negative counts/durations; rates or SpecialDay outside [0, 1]",
+        "rows_affected": 0,
+        "action": "None found"
+      },
+      {
+        "step": "Empty sessions",
+        "check": "0 administrative + 0 informational + 0 product pages",
+        "rows_affected": 6,
+        "action": "Rows dropped (no browsing to learn from)"
+      },
+      {
+        "step": "Count vs. duration",
+        "check": "Time recorded on a page type with 0 pages viewed",
+        "rows_affected": 0,
+        "action": "None found"
+      },
+      {
+        "step": "Count vs. duration",
+        "check": "Pages viewed but 0 seconds recorded",
+        "rows_affected": 1069,
+        "action": "Kept: Google Analytics records no time for the last page of a session"
+      },
+      {
+        "step": "Logical consistency",
+        "check": "BounceRates > ExitRates",
+        "rows_affected": 175,
+        "action": "BounceRates capped at ExitRates"
+      },
+      {
+        "step": "Duplicates",
+        "check": "Exact duplicate rows (all 18 columns)",
+        "rows_affected": 125,
+        "action": "Dropped; keeps identical sessions out of both train and test"
+      },
+      {
+        "step": "Outliers (in pipeline)",
+        "check": "Page counts/durations above the 99.5th percentile (max session: 17.8 h on product pages)",
+        "rows_affected": 258,
+        "action": "Capped (winsorized) at the training 99.5th percentile; rows kept"
+      },
+      {
+        "step": "Rare categories (in pipeline)",
+        "check": "Category levels under 1% of rows (OperatingSystems 4, Browser 6, TrafficType 9, VisitorType 1 levels)",
+        "rows_affected": 577,
+        "action": "Grouped into one 'infrequent' level before one-hot encoding"
+      }
+    ]
+  },
+  "eda": {
+    "n_rows": 12199,
+    "purchase_rate": 0.15640626280842693,
+    "purchase_rate_by_month": {
+      "Feb": 0.0166,
+      "Mar": 0.1032,
+      "May": 0.1097,
+      "Jun": 0.1021,
+      "Jul": 0.1528,
+      "Aug": 0.1755,
+      "Sep": 0.192,
+      "Oct": 0.2095,
+      "Nov": 0.2551,
+      "Dec": 0.1266
+    },
+    "sessions_by_month": {
+      "Feb": 181,
+      "Mar": 1860,
+      "May": 3327,
+      "Jun": 284,
+      "Jul": 432,
+      "Aug": 433,
+      "Sep": 448,
+      "Oct": 549,
+      "Nov": 2979,
+      "Dec": 1706
+    },
+    "purchase_rate_pagevalues_pos": 0.5633699633699634,
+    "purchase_rate_pagevalues_zero": 0.03907487591086704,
+    "share_pagevalues_pos": 0.22378883515042217,
+    "purchase_rate_by_visitor": {
+      "New_Visitor": 0.2493,
+      "Other": 0.1975,
+      "Returning_Visitor": 0.141
+    }
+  },
+  "split": {
+    "train": 9759,
+    "test": 2440,
+    "test_positives": 382
+  },
+  "selected_model": "Random Forest tuned",
+  "selected_family": "Random Forest",
+  "engineered_features_helped": {
+    "Logistic Regression": true,
+    "Decision Tree": true,
+    "Random Forest": true,
+    "Gradient Boosting": true
+  },
+  "tuned_params": {
+    "Random Forest": {
+      "max_depth": 8,
+      "max_features": 0.3,
+      "min_samples_leaf": 9
+    },
+    "Gradient Boosting": {
+      "l2_regularization": 0.03975977214318096,
+      "learning_rate": 0.02226874072845983,
+      "max_iter": 287,
+      "max_leaf_nodes": 23,
+      "min_samples_leaf": 24
+    }
+  },
+  "threshold": 0.7406335372224642,
+  "final_cv_pr_auc": 0.757263127462644,
+  "final_test_at_0.5": {
+    "f1": 0.6553784860557769,
+    "pr_auc": 0.7274250036525126,
+    "roc_auc": 0.9340830573066924,
+    "precision": 0.5289389067524116,
+    "recall": 0.8612565445026178,
+    "accuracy": 0.8581967213114754
+  },
+  "final_test_at_threshold": {
+    "f1": 0.6724782067247821,
+    "pr_auc": 0.7274250036525126,
+    "roc_auc": 0.9340830573066924,
+    "precision": 0.6413301662707839,
+    "recall": 0.7068062827225131,
+    "accuracy": 0.8922131147540984
+  },
+  "oof_train_at_0.5": {
+    "f1": 0.65847414234511,
+    "pr_auc": 0.755537057229026,
+    "roc_auc": 0.9331489535050501,
+    "precision": 0.5403361344537815,
+    "recall": 0.8427260812581914,
+    "accuracy": 0.8633056665641972
+  },
+  "oof_train_at_threshold": {
+    "f1": 0.6962348436502872,
+    "pr_auc": 0.755537057229026,
+    "roc_auc": 0.9331489535050501,
+    "precision": 0.6784825870646766,
+    "recall": 0.7149410222804718,
+    "accuracy": 0.9024490214161287
+  },
+  "baseline_lr_test": {
+    "f1": 0.6384180790960452,
+    "pr_auc": 0.6850838528240871,
+    "roc_auc": 0.9190287932674941,
+    "precision": 0.6932515337423313,
+    "recall": 0.5916230366492147,
+    "accuracy": 0.8950819672131147
+  },
+  "confusion_final_tuned": {
+    "tn": 1907,
+    "fp": 151,
+    "fn": 112,
+    "tp": 270
+  },
+  "confusion_final_0.5": {
+    "tn": 1765,
+    "fp": 293,
+    "fn": 53,
+    "tp": 329
+  },
+  "confusion_baseline_lr": {
+    "tn": 1958,
+    "fp": 100,
+    "fn": 156,
+    "tp": 226
+  },
+  "ablation_no_pagevalues_test": {
+    "f1": 0.4266900790166813,
+    "pr_auc": 0.37202341350341395,
+    "roc_auc": 0.7770073624064435,
+    "precision": 0.32100396301188905,
+    "recall": 0.6361256544502618,
+    "accuracy": 0.7323770491803279
+  },
+  "ablation_threshold": 0.5628949935334017,
+  "top_features": [
+    {
+      "feature": "PageValues",
+      "mean": 0.5198,
+      "std": 0.0107
+    },
+    {
+      "feature": "Month",
+      "mean": 0.0426,
+      "std": 0.006
+    },
+    {
+      "feature": "ExitRates",
+      "mean": 0.0393,
+      "std": 0.0085
+    },
+    {
+      "feature": "Administrative",
+      "mean": 0.0225,
+      "std": 0.0065
+    },
+    {
+      "feature": "ProductRelated",
+      "mean": 0.0206,
+      "std": 0.0056
+    },
+    {
+      "feature": "BounceRates",
+      "mean": 0.0201,
+      "std": 0.0074
+    },
+    {
+      "feature": "ProductRelated_Duration",
+      "mean": 0.0093,
+      "std": 0.0053
+    },
+    {
+      "feature": "VisitorType",
+      "mean": 0.0068,
+      "std": 0.0044
+    }
+  ]
+}

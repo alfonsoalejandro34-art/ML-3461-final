@@ -1,0 +1,72 @@
+{
+  "raw_rows": 12330,
+  "clean_rows": 12199,
+  "steps": [
+    {
+      "step": "Types",
+      "check": "Revenue / Weekend stored as TRUE/FALSE text",
+      "rows_affected": 12330,
+      "action": "Converted to 0/1 integers"
+    },
+    {
+      "step": "Missing values",
+      "check": "Any null in any column",
+      "rows_affected": 0,
+      "action": "None found; nothing imputed"
+    },
+    {
+      "step": "Label consistency",
+      "check": "Month 'June' vs 3-letter abbreviations",
+      "rows_affected": 288,
+      "action": "Renamed to 'Jun'"
+    },
+    {
+      "step": "Valid ranges",
+      "check": "Negative counts/durations; rates or SpecialDay outside [0, 1]",
+      "rows_affected": 0,
+      "action": "None found"
+    },
+    {
+      "step": "Empty sessions",
+      "check": "0 administrative + 0 informational + 0 product pages",
+      "rows_affected": 6,
+      "action": "Rows dropped (no browsing to learn from)"
+    },
+    {
+      "step": "Count vs. duration",
+      "check": "Time recorded on a page type with 0 pages viewed",
+      "rows_affected": 0,
+      "action": "None found"
+    },
+    {
+      "step": "Count vs. duration",
+      "check": "Pages viewed but 0 seconds recorded",
+      "rows_affected": 1069,
+      "action": "Kept: Google Analytics records no time for the last page of a session"
+    },
+    {
+      "step": "Logical consistency",
+      "check": "BounceRates > ExitRates",
+      "rows_affected": 175,
+      "action": "BounceRates capped at ExitRates"
+    },
+    {
+      "step": "Duplicates",
+      "check": "Exact duplicate rows (all 18 columns)",
+      "rows_affected": 125,
+      "action": "Dropped; keeps identical sessions out of both train and test"
+    },
+    {
+      "step": "Outliers (in pipeline)",
+      "check": "Page counts/durations above the 99.5th percentile (max session: 17.8 h on product pages)",
+      "rows_affected": 258,
+      "action": "Capped (winsorized) at the training 99.5th percentile; rows kept"
+    },
+    {
+      "step": "Rare categories (in pipeline)",
+      "check": "Category levels under 1% of rows (OperatingSystems 4, Browser 6, TrafficType 9, VisitorType 1 levels)",
+      "rows_affected": 577,
+      "action": "Grouped into one 'infrequent' level before one-hot encoding"
+    }
+  ]
+}
