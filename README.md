@@ -47,8 +47,8 @@ All model choices were made with 5-fold CV on the training set. The test set was
 Python 3.10+.
 
 ```bash
-git clone <this-repo-url>
-cd online-shoppers-purchase-intent
+git clone https://github.com/alfonsoalejandro34-art/DATA-4380-final.git
+cd DATA-4380-final
 python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
